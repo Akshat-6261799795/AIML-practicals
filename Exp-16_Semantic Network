@@ -1,0 +1,73 @@
+# Exp-16:-
+# Represent knowledge using a Semantic Network and infer new facts using Forward Chaining
+
+
+# Represent knowledge using Semantic Network
+knowledge = {
+    "Dog": {"is_a": "Animal"},
+    "Cat": {"is_a": "Animal"},
+    "Animal": {"has": "Life"},
+    "Tommy": {"is_a": "Dog"}
+}
+
+# Forward Chaining
+def forward_chaining(knowledge):
+    new_facts = True
+
+    while new_facts:
+        new_facts = False
+
+        for entity, relations in list(knowledge.items()):
+            if "is_a" in relations:
+                parent = relations["is_a"]
+
+                if parent in knowledge:
+                    for relation, value in knowledge[parent].items():
+                        if relation not in relations:
+                            knowledge[entity][relation] = value
+                            new_facts = True
+
+    return knowledge
+
+# Display knowledge
+result = forward_chaining(knowledge)
+
+print("Semantic Network and Inferred Facts:")
+for entity, relations in result.items():
+    for relation, value in relations.items():
+        print(entity, "->", relation, "->", value)
+
+
+
+# Sample Output 1:
+# Semantic Network and Inferred Facts:
+# Dog -> is_a -> Animal
+# Dog -> has -> Life
+# Cat -> is_a -> Animal
+# Cat -> has -> Life
+# Animal -> has -> Life
+# Tommy -> is_a -> Dog
+# Tommy -> has -> Life
+
+
+# Sample Output 2:
+# Semantic Network:
+# Dog -> is_a -> Animal
+# Cat -> is_a -> Animal
+# Animal -> has -> Life
+
+# Inferred Facts:
+# Dog -> has -> Life
+# Cat -> has -> Life
+
+
+# Sample Output 3:
+# Knowledge Representation:
+# Tommy -> is_a -> Dog
+# Dog -> is_a -> Animal
+# Animal -> has -> Life
+
+# After Forward Chaining:
+# Tommy -> is_a -> Dog
+# Tommy -> has -> Life
+# Dog -> has -> Life
